@@ -6,11 +6,27 @@ spring:
     name: product-service
   config:
     import: optional:configserver:http://localhost:8888
+  datasource:
+    url: ${PRODUCT_DB_URL:jdbc:mysql://localhost:3309/achat_products?serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false&connectTimeout=2000&socketTimeout=3000}
+    username: ${PRODUCT_DB_USERNAME:product_user}
+    password: ${PRODUCT_DB_PASSWORD:product-local-password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+demo:
+  faults:
+    enabled: ${DEMO_FAULTS_ENABLED:false}
 
 eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
+  instance:
+    instance-id: ${spring.application.name}:${server.port}
 
 management:
   endpoints:

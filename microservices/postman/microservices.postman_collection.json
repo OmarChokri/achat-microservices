@@ -1,0 +1,163 @@
+{
+  "info": {
+    "_postman_id": "d98f32d3-cf2d-4c7e-92f0-5d47a35c1246",
+    "name": "Achat Microservices",
+    "description": "Smoke tests for product, order and invoice APIs through the Spring Cloud Gateway.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List products through Gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/product/api/products"
+          }
+        },
+        {
+          "name": "Get product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/product/api/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Unknown product (expected HTTP 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/product/api/products/not-a-product"
+          }
+        },
+        {
+          "name": "Slow operation (requires demo fault flag; expected HTTP 504)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8081/api/demo/faults/slow?delayMs=6000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders (CQRS)",
+      "item": [
+        {
+          "name": "Create order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Order created', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.orderId).to.be.a('string');",
+                  "  pm.environment.set('orderId', body.orderId);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "List order projection",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Cancel created order",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invoices",
+      "item": [
+        {
+          "name": "Create invoice (validates product through Feign/Eureka)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fournisseurId\": 42,\n  \"detailsFacture\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"qteCommandee\": 2,\n      \"prixUnitaire\": 1200.00,\n      \"pourcentageRemise\": 10\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/factures"
+          }
+        },
+        {
+          "name": "List invoices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/factures"
+          }
+        },
+        {
+          "name": "Invoice with unknown product (expected HTTP 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fournisseurId\": 42,\n  \"detailsFacture\": [\n    {\n      \"productId\": \"not-a-product\",\n      \"qteCommandee\": 1,\n      \"prixUnitaire\": 10.00,\n      \"pourcentageRemise\": 0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/factures"
+          }
+        }
+      ]
+    }
+  ]
+}

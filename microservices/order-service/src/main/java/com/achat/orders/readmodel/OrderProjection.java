@@ -44,10 +44,11 @@ public class OrderProjection {
 
     @QueryHandler
     @Transactional(readOnly = true)
-    public List<OrderView> handle(FindAllOrdersQuery query) {
-        return repository.findAll(Sort.by(Sort.Direction.DESC, "createdAt"))
+    public OrderListResponse handle(FindAllOrdersQuery query) {
+        List<OrderView> orders = repository.findAll(Sort.by(Sort.Direction.DESC, "createdAt"))
                 .stream()
                 .map(OrderView::from)
                 .toList();
+        return new OrderListResponse(orders);
     }
 }

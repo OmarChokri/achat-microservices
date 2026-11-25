@@ -30,12 +30,12 @@ public class FactureController {
     }
 
     @GetMapping("/{idFacture}")
-    public FactureResponse findById(@PathVariable Long idFacture) {
+    public FactureResponse findById(@PathVariable("idFacture") Long idFacture) {
         return factureService.findById(idFacture);
     }
 
     @GetMapping("/fournisseur/{fournisseurId}")
-    public List<FactureResponse> findByFournisseurId(@PathVariable Long fournisseurId) {
+    public List<FactureResponse> findByFournisseurId(@PathVariable("fournisseurId") Long fournisseurId) {
         return factureService.findByFournisseurId(fournisseurId);
     }
 
@@ -50,7 +50,7 @@ public class FactureController {
     }
 
     @PutMapping("/{idFacture}/archive")
-    public ResponseEntity<Void> archive(@PathVariable Long idFacture) {
+    public ResponseEntity<Void> archive(@PathVariable("idFacture") Long idFacture) {
         factureService.archive(idFacture);
         return ResponseEntity.noContent().build();
     }

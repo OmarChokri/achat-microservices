@@ -1,6 +1,29 @@
 name: achat-cqrs
 
 services:
+  mysql-products:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: achat_products
+      MYSQL_USER: ${PRODUCT_DB_USERNAME:-product_user}
+      MYSQL_PASSWORD: ${PRODUCT_DB_PASSWORD:-product-local-password}
+      MYSQL_ROOT_PASSWORD: ${PRODUCT_MYSQL_ROOT_PASSWORD:-product-root-local-password}
+    ports:
+      - "3309:3306"
+    volumes:
+      - product-mysql-data:/var/lib/mysql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -u$${MYSQL_USER} -p$${MYSQL_PASSWORD} --silent"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
   mysql-cqrs:
     image: mysql:8.4
     restart: unless-stopped
@@ -61,6 +84,7 @@ services:
       - axon-server-config:/axonserver/config
 
 volumes:
+  product-mysql-data:
   cqrs-mysql-data:
   axon-server-data:
   axon-server-events:

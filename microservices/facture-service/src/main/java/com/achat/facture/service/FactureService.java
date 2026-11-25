@@ -22,9 +22,11 @@ public class FactureService {
     private static final BigDecimal ONE_HUNDRED = BigDecimal.valueOf(100);
 
     private final FactureRepository factureRepository;
+    private final ProductCatalogService productCatalogService;
 
-    public FactureService(FactureRepository factureRepository) {
+    public FactureService(FactureRepository factureRepository, ProductCatalogService productCatalogService) {
         this.factureRepository = factureRepository;
+        this.productCatalogService = productCatalogService;
     }
 
     @Transactional(readOnly = true)
@@ -47,6 +49,7 @@ public class FactureService {
     }
 
     public FactureResponse create(FactureRequest request) {
+        request.detailsFacture().forEach(detail -> productCatalogService.validateProduct(detail.productId()));
         Facture facture = buildFacture(request, LocalDate.now());
         return FactureResponse.from(factureRepository.save(facture));
     }

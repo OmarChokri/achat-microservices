@@ -6,3 +6,24 @@ management:
   metrics:
     tags:
       application: ${spring.application.name}
+
+resilience4j:
+  retry:
+    instances:
+      productCatalog:
+        max-attempts: 3
+        wait-duration: 500ms
+        ignore-exceptions:
+          - com.achat.facture.service.ProductCatalogService$UnknownProductException
+          - com.achat.facture.service.ProductCatalogService$InvalidProductResponseException
+  circuitbreaker:
+    instances:
+      productCatalog:
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        ignore-exceptions:
+          - com.achat.facture.service.ProductCatalogService$UnknownProductException
+          - com.achat.facture.service.ProductCatalogService$InvalidProductResponseException

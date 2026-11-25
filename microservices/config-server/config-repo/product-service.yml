@@ -17,6 +17,8 @@ resilience4j:
         max-attempts: 3
         wait-duration: 500ms
         enable-exponential-backoff: false
+        ignore-exceptions:
+          - com.achat.product.ProductNotFoundException
   ratelimiter:
     instances:
       productService:
@@ -32,4 +34,11 @@ resilience4j:
         permitted-number-of-calls-in-half-open-state: 3
         sliding-window-type: COUNT_BASED
         sliding-window-size: 10
+        ignore-exceptions:
+          - com.achat.product.ProductNotFoundException
         register-health-indicator: true
+  timelimiter:
+    instances:
+      productService:
+        timeout-duration: 5s
+        cancel-running-future: true

@@ -20,6 +20,9 @@ spring:
 axon:
   axonserver:
     servers: ${AXON_SERVER:localhost:8124}
+  serializer:
+    events: jackson
+    messages: jackson
 
 eureka:
   client:
