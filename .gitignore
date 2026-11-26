@@ -26,3 +26,11 @@ crash.log
 
 aws/credentials
 ci/aws-env.sh
+
+
+~$*
+target/
+.idea/
+*.iml
+.vscode/
+order.json
