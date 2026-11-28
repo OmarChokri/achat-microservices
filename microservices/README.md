@@ -52,6 +52,29 @@ Then test the routing:
 - `http://localhost:9090/targets` -> Prometheus scrape target status
 - `http://localhost:3001` -> Grafana (`admin` / `admin` on first start); open the **Achat / Achat Microservices** dashboard
 
+## Angular front-end for microservices
+
+The existing Angular app has a separate **Microservices** page at
+`http://localhost:4200/microservices`. It reads the product catalog, creates and
+cancels orders, and creates/lists invoices through the API Gateway. The legacy
+pages continue to call the original backend.
+
+Start the microservices listed above, then start the Angular app from
+`frontend/` with `npm start`. The development proxy forwards `/ms-api/*` to
+`MICROSERVICES_GATEWAY_URL` (default `http://localhost:8080`) without changing
+the existing `/api/*` backend proxy. For Docker Compose, set
+`MICROSERVICES_GATEWAY_URL` in the root `.env`; the default points from the
+frontend container to the host Gateway at port 8080.
+
+## SonarQube quality analysis
+
+The Jenkins pipeline runs tests for the Maven microservices and publishes a
+separate SonarQube project named `achat-microservices`. JaCoCo reports are
+generated for each service during `verify` and included in that analysis. Set
+up the existing local SonarQube instance and the Jenkins `sonar-token`
+credential as described in [`../ci/README.md`](../ci/README.md), then run the
+pipeline with `RUN_SONAR` enabled.
+
 Import `postman/microservice s.postman_collection.json` and
 `postman/microservices-local.postman_environment.json` into Postman to run the
 API examples. The collection saves the created order ID for the cancel request.

@@ -296,8 +296,10 @@ Stages and what to expect:
 | `MVN CLEAN` | Cleans the backend build | Console log |
 | `BACKEND TESTS` | Maven tests; the context test starts MySQL with Testcontainers | **Test Result** page |
 | `FRONTEND TESTS` | `npm ci` then the Angular unit tests | Console log |
+| `MICROSERVICES TESTS` | Cleans and runs the Maven microservices tests | **Test Result** page |
 | `ARTIFACT CONSTRUCTION` | Builds the JAR | Build artifacts |
 | `MVN SONARQUBE` | Code analysis | http://localhost:9000, project `achat` |
+| `MICROSERVICES SONARQUBE` | Microservices analysis with JaCoCo coverage | http://localhost:9000, project `achat-microservices` |
 | `PUBLISH TO NEXUS` | Uploads the JAR as snapshot and release | http://localhost:8081, `maven-snapshots` and `maven-releases` |
 | `DOCKER BUILD` | Builds `<user>/achat-backend` and `<user>/achat-frontend`, tagged with the build number and `latest` | `docker images` |
 | `DOCKER PUSH` | Pushes both images | hub.docker.com, your repositories |

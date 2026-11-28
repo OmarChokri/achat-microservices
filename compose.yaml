@@ -70,7 +70,12 @@ services:
       # The root .env value (localhost:8089) is for ng serve; inside Compose
       # the frontend must reach the backend by service name.
       BACKEND_URL: http://backend:8089
+      # The microservices Gateway runs on the host when following the
+      # microservices README startup workflow.
+      MICROSERVICES_GATEWAY_URL: ${MICROSERVICES_GATEWAY_URL:-http://host.docker.internal:8080}
       DNS_RESOLVER: ${DNS_RESOLVER:-127.0.0.11}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       backend:
         condition: service_healthy

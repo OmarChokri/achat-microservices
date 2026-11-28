@@ -24,6 +24,10 @@ crash.log
 
 /microservices/**/target/
 
+# SonarQube scanner work data and local cache
+.scannerwork/
+.sonar/
+
 aws/credentials
 ci/aws-env.sh
 

@@ -40,6 +40,11 @@ export const routes: Routes = [
         loadChildren: () => import('./features/operateurs/operateurs.routes'),
       },
       {
+        path: 'microservices',
+        title: 'Microservices',
+        loadComponent: () => import('./features/microservices/microservices-dashboard'),
+      },
+      {
         path: '**',
         title: 'Page not found',
         loadComponent: () => import('./features/not-found/not-found'),

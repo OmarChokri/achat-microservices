@@ -20,7 +20,7 @@ public class DemoFaultController {
     @GetMapping("/slow")
     @TimeLimiter(name = "productService", fallbackMethod = "slowFallback")
     public CompletableFuture<ResponseEntity<String>> slow(
-            @RequestParam(defaultValue = "6000") long delayMs
+            @RequestParam(name = "delayMs", defaultValue = "6000") long delayMs
     ) {
         if (delayMs < 0 || delayMs > 10000) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "delayMs must be between 0 and 10000");

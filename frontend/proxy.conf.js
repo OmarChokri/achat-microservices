@@ -44,6 +44,10 @@ function readRootEnv() {
 
 const env = readRootEnv();
 const target = process.env.BACKEND_URL || env.BACKEND_URL || 'http://localhost:8089';
+const microservicesTarget =
+  process.env.MICROSERVICES_GATEWAY_URL ||
+  env.MICROSERVICES_GATEWAY_URL ||
+  'http://localhost:8080';
 
 module.exports = {
   '/api': {
@@ -52,6 +56,14 @@ module.exports = {
     changeOrigin: true,
     pathRewrite: {
       '^/api': '',
+    },
+  },
+  '/ms-api': {
+    target: microservicesTarget,
+    secure: false,
+    changeOrigin: true,
+    pathRewrite: {
+      '^/ms-api': '',
     },
   },
 };

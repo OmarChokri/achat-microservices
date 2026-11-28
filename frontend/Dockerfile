@@ -47,6 +47,7 @@ COPY --from=builder /app/dist/frontend/browser /usr/share/nginx/html
 # Keep the dev proxy semantics: /api/foo -> <url>/foo.
 # DNS_RESOLVER is Docker's embedded DNS by default; change it on Kubernetes.
 ENV BACKEND_URL=http://backend:8089 \
+    MICROSERVICES_GATEWAY_URL=http://host.docker.internal:8080 \
     DNS_RESOLVER=127.0.0.11
 
 EXPOSE 8080

@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.math.BigDecimal;
 
-@FeignClient(name = "product-service")
+@FeignClient(name = "product-service" , url = "http://localhost:9999" )
 public interface ProductCatalogClient {
     @GetMapping("/api/products/{id}")
     ProductCatalogResponse findById(@PathVariable("id") String id);

@@ -100,6 +100,12 @@ The browser always calls the same-origin path:
 | `src/environments/environment.development.ts` | `ng serve`, development builds | `/api` |
 | `src/environments/environment.ts` | `ng build` (production) | `/api` |
 
+The `/microservices` page uses a separate same-origin prefix, `/ms-api`, to
+reach the Spring Cloud API Gateway without changing the existing backend
+routes. Set `MICROSERVICES_GATEWAY_URL` in the repository-root `.env` to
+configure the local proxy target; it defaults to `http://localhost:8080`.
+Production nginx uses the same variable to proxy `/ms-api/*` to the Gateway.
+
 The Angular build therefore does **not** need a backend environment variable.
 The target is chosen by the proxy in front of it.
 

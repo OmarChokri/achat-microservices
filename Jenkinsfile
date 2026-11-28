@@ -64,6 +64,18 @@ pipeline {
                 }
             }
         }
+        stage('MICROSERVICES TESTS') {
+            steps {
+                dir('microservices') {
+                    sh '../backend/mvnw -B clean test'
+                }
+            }
+            post {
+                always {
+                    junit testResults: 'microservices/*/target/surefire-reports/*.xml', allowEmptyResults: true
+                }
+            }
+        }
         stage('ARTIFACT CONSTRUCTION') {
             steps {
                 dir('backend') {
@@ -89,6 +101,25 @@ pipeline {
                               -Dsonar.token="$SONAR_TOKEN" \
                               -Dsonar.ws.timeout=300 \
                               -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+                        '''
+                    }
+                }
+            }
+        }
+        stage('MICROSERVICES SONARQUBE') {
+            when { expression { params.RUN_SONAR } }
+            steps {
+                dir('microservices') {
+                    withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+                        sh '''
+                            ../backend/mvnw -B -DskipTests verify \
+                              org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar \
+                              -Dsonar.projectKey=achat-microservices \
+                              -Dsonar.projectName=achat-microservices \
+                              -Dsonar.host.url="$SONAR_HOST_URL" \
+                              -Dsonar.token="$SONAR_TOKEN" \
+                              -Dsonar.ws.timeout=300 \
+                              -Dsonar.coverage.jacoco.xmlReportPaths="**/target/site/jacoco/jacoco.xml"
                         '''
                     }
                 }
